@@ -165,8 +165,8 @@ Done on 2026-12-29 on a second computer (CPU only, 3 cores, 24 GB of memory, no 
   notes; the commands in the `Dockerfile` comments use a shorter image name. `docker/criterion.txt` was not changed.
 - **Demo, default and `full`:** the `full` run gave the same rewards, state counts and verdicts as above: C1 to C4 hold, C6 and C7 hold,
   C5, C8, C9 and C10 do not hold, `RESULT: PASS`. Hubble without constraints again reached the limit of 600 s, with 20444 and
-  20744 states. Lattice: generation 1.861 s, Value Iteration 0.071 s, Dijkstra 0.0041 s. After the push, the default demo and
-  `docker/check_remarks.py` are run again from a fresh clone of the branch.
+  20744 states. Lattice: generation 1.861 s, Value Iteration 0.071 s, Dijkstra 0.0041 s. The default demo (2 min 44 s) and
+  `docker/check_remarks.py` (47 s) were run again with an image built from a fresh clone of this branch, with the same results.
 
 ### Corrections to the text above
 
@@ -204,8 +204,8 @@ Done on 2026-12-29 on a second computer (CPU only, 3 cores, 24 GB of memory, no 
   the sizes, also in the stored output of the notebook (Lattice). Whether this explains the released sequences, and whether the change makes the
   training better, was **not tested**. The code behind the paper may be different: the paper also describes a curriculum
   that is not in the notebook.
-- **Stored DQN reward against stored sequence** (script not included): for the 12 files we tried the other prices in the
-  notebooks, `Rcustom`, the reversed sequence, partial sums, the reward without the final +1, and a constant offset. None explains them, except that the 1 in
+- **Stored DQN reward against stored sequence** (script not included): for the 12 files we tried all combinations of the prices in the
+  current and older notebooks, `Rcustom`, the reversed sequence, partial sums, the reward without the final +1, and a constant offset. None explains them, except that the 1 in
   RandomTree is the final reward alone. A discount would
   need another factor in every file, and the files store `Gamma` 1. -22.311, stored in ISS3, JWST4 and JWST7, is the JWST value in Fig. 2 of the first arXiv version;
   JWST2 stores the integer -23. The cause stays unknown.
