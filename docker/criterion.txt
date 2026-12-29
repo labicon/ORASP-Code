@@ -1,0 +1,19 @@
+Criterion for labicon/ORASP-Code (47b11ff), written 2026-12-29 before the first run, never changed afterwards.
+Known beforehand from reading: the code, the outputs stored in the notebooks, and the rewards stored in RESULTS/DQN/*.json.
+From reading alone I expect C5 to fail (GEAP Value Iteration takes the minimum of rewards that are negative costs) and
+C10 to fail for some files. No network is trained. "Optimum" = largest total reward, computed by an own planner.
+CORE (decides PASS/FAIL of the demo)
+ C1 (parts, connections) as in Fig. 2/5: 4Brick (4,3), 2x3 (6,7), Lattice (9,12), Hubble (20,19), ISS (32,31), JWST (180,256).
+ C2 state graph (nodes, edges) equal to the stored outputs: 3Piece 8/12, 2x3 without constraints 128/448, Lattice 1296/6048;
+    Fig. 8: a constraint on 4Brick gives fewer states and fewer actions than without it.
+ C3 without constraints the consolidated graph has 2^E states and E*2^(E-1) actions (Fig. 4/6), E = 3..10.
+ C4 the reward of the repository's Dijkstra plan equals the own optimum (tolerance 1e-9) in every scenario that finishes.
+CLAIMS (reported one by one)
+ C5 GEAP notebook: Value Iteration plan reward = Dijkstra plan reward (1e-9) (paper: both optimal).
+ C6 DQN notebook: tabular Value Iteration plan reward = own optimum (1e-9).
+ C7 Lattice: graph generation is more than half of the total time; total with Value Iteration >= total with Dijkstra (Table I).
+ C8 the stored "R" of every released sequence is reproduced by the repository's reward function (1e-6).
+ C9 released DQN sequences for Hubble and ISS reach the exact optimum (paper, Sec. IV and Fig. 2).
+ C10 released DQN reward is above all stored random baselines for Hubble, ISS and JWST (Fig. 2).
+Overall: success = core and all claims; partial = core holds, some claim fails; failed = core fails.
+Limits: 600 s per scenario, 6 GB. Run times only as ratios. Not in the repository, so not tested: ORASP Search, IKEA Table, Furniture.
